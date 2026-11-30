@@ -114,12 +114,12 @@ class CKCameraManager(var context: ReactApplicationContext) : SimpleViewManager<
         view.setShowFrame(enabled)
     }
 
-    @ReactProp(name = "laserColor", defaultInt = Color.RED)
+    @ReactProp(name = "laserColor", customType = "Color", defaultInt = Color.RED)
     fun setLaserColor(view: CKCamera, @ColorInt color: Int?) {
         view.setLaserColor(color ?: Color.RED)
     }
 
-    @ReactProp(name = "frameColor", defaultInt = Color.GREEN)
+    @ReactProp(name = "frameColor", customType = "Color", defaultInt = Color.GREEN)
     fun setFrameColor(view: CKCamera, @ColorInt color: Int?) {
         view.setFrameColor(color ?: Color.GREEN)
     }
