@@ -14,7 +14,9 @@ jobs:
     runs-on: ubuntu-latest # using linux runner for speed
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+        with:
+          persist-credentials: false
       - name: Install modules
         run: yarn
       - name: Install Bundler
@@ -32,9 +34,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Install dependencies
         run: brew bundle
       - name: Run swiftlint
