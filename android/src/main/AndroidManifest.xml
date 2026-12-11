@@ -5,4 +5,17 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 
+    <application>
+        <!-- Shares the files launchSystemCamera captures to with the camera app. -->
+        <provider
+            android:name="com.rncamerakit.CameraKitFileProvider"
+            android:authorities="${applicationId}.camerakit.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/camerakit_file_paths" />
+        </provider>
+    </application>
+
 </manifest>

@@ -66,6 +66,48 @@ export type CaptureData = {
   size?: number;
 };
 
+export type SystemCameraOptions = {
+  /** What to capture: a photo (the default) or a video. */
+  mediaType?: 'photo' | 'video';
+  /** Which camera opens first. Defaults to the back camera. */
+  cameraType?: CameraType;
+  /** Video quality. Defaults to 'high'. On Android, 'low' and 'medium' both ask for low quality. */
+  videoQuality?: 'low' | 'medium' | 'high';
+  /** The longest video, in seconds. When left out, iOS stops at 10 minutes and Android has no limit. */
+  durationLimit?: number;
+  /**
+   * The largest video, in bytes: the camera app stops recording at it. Android only, and not every
+   * camera app supports it, so check the size of what comes back too.
+   */
+  sizeLimit?: number;
+  /** JPEG quality of a photo, from 0 to 1. iOS only; defaults to 0.9. */
+  jpegQuality?: number;
+};
+
+export type SystemCameraData = {
+  /** A file:// URI of the photo or video, in the app's temporary files. */
+  uri: string;
+  name: string;
+  /** Its MIME type, such as image/jpeg or video/quicktime. */
+  type: string;
+  /** Its size in bytes. */
+  size: number;
+  width: number;
+  height: number;
+  /** A video's length in seconds. */
+  duration?: number;
+};
+
+/**
+ * Error codes launchSystemCamera rejects with: the person closed the camera, the device has no
+ * camera (such as the iOS simulator), camera access isn't allowed, or the file couldn't be saved.
+ */
+export type SystemCameraErrorCode =
+  | 'E_CANCELLED'
+  | 'E_CAMERA_UNAVAILABLE'
+  | 'E_PERMISSION_DENIED'
+  | 'E_CAPTURE_FAILED';
+
 export type CameraApi = {
   capture: () => Promise<CaptureData>;
   requestDeviceCameraAuthorization: () => Promise<boolean>;

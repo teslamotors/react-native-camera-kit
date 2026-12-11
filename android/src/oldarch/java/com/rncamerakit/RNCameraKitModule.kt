@@ -92,4 +92,37 @@ class RNCameraKitModule(private val reactContext: ReactApplicationContext) : Rea
             promise.reject("E_CAPTURE_FAILED", "options or/and tag arguments are null, options: $options, tag: $viewTag")
         }
     }
+
+    // Only read and written on the UI thread. Both are posted to the main looper with
+    // UiThreadUtil, which keeps working while the React context is torn down.
+    private var systemCamera: SystemCamera? = null
+    private var invalidated = false
+
+    // React Native calls this off the UI thread, so the cleanup is moved onto it.
+    override fun invalidate() {
+        UiThreadUtil.runOnUiThread {
+            invalidated = true
+            systemCamera?.invalidate()
+            systemCamera = null
+        }
+        super.invalidate()
+    }
+
+    /**
+     * Takes a photo or records a video with the phone's camera app and returns the file.
+     *
+     * @param options mediaType, cameraType, videoQuality, durationLimit and sizeLimit.
+     * @param promise Resolves with the file's uri, name, type, size, width, height and duration.
+     */
+    @ReactMethod
+    fun launchSystemCamera(options: ReadableMap?, promise: Promise) {
+        UiThreadUtil.runOnUiThread {
+            if (invalidated) {
+                promise.reject("E_CAPTURE_FAILED", "The module was torn down")
+                return@runOnUiThread
+            }
+            val camera = systemCamera ?: SystemCamera(reactContext).also { systemCamera = it }
+            camera.launch(options, promise)
+        }
+    }
 }
